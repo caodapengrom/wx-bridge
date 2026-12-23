@@ -1,0 +1,17 @@
+services:
+  wx-bridge:
+    build: https://github.com/caodapengrom/wx-bridge.git#main
+    image: wx-bridge:local
+    container_name: wx_bridge
+    restart: always
+    network_mode: host
+    environment:
+      QYWX_API_URL: ${QYWX_API_URL:-http://127.0.0.1:5005/wechat}
+      QYWX_SECRET_KEY: ${QYWX_SECRET_KEY:-YOUR_QYWX_SECRET_KEY}
+      QYWX_TOUSER: ${QYWX_TOUSER:-@all}
+      BRIDGE_KEY: ${BRIDGE_KEY:-YOUR_BRIDGE_KEY}
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "5"
